@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz App - Proyecto 22</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="container">
+      <h1 class="encabezado-titulo">Quiz de Desarrollo de Software</h1>
+      <p class="encabezado-sub mb-0">Tecnólogo en Análisis y Desarrollo de Software · SENA</p>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <div class="caja-quiz mx-auto">
+
+      <!-- Pantalla 1: inicio -->
+      <section id="pantalla-inicio">
+        <h2 class="h4 fw-bold">Pon a prueba lo que sabes</h2>
+        <p class="texto-suave">Responde preguntas de opción múltiple y conoce al instante si acertaste.</p>
+        <ul class="lista-reglas">
+          <li><strong id="info-total">10</strong> preguntas sobre HTML, CSS, JavaScript y Git.</li>
+          <li>Tienes <strong>60 segundos</strong> por pregunta.</li>
+          <li>Respuesta correcta: <strong class="text-success">+1 punto</strong>.</li>
+          <li>Si se acaba el tiempo: <strong class="text-danger">-1 punto</strong> y pasa a la siguiente.</li>
+        </ul>
+        <button id="btn-iniciar" type="button" class="btn btn-quiz btn-lg w-100">Comenzar quiz</button>
+      </section>
+
+      <!-- Pantalla 2: pregunta -->
+      <section id="pantalla-pregunta" class="d-none">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="texto-suave">Pregunta <strong id="num-actual">1</strong> de <strong id="num-total">10</strong></span>
+          <span class="puntaje-caja">Puntaje: <strong id="puntaje-actual">0</strong></span>
+        </div>
+
+        <div class="progress mb-3" role="progressbar" aria-label="Progreso del quiz">
+          <div id="barra-progreso" class="progress-bar barra-verde" style="width: 0%"></div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <i class="bi bi-stopwatch"></i>
+          <div class="barra-tiempo flex-grow-1"><div id="barra-tiempo-relleno"></div></div>
+          <strong id="tiempo-restante" class="tiempo-texto">60</strong><span class="texto-suave">s</span>
+        </div>
+
+        <div class="tarjeta-pregunta">
+          <h2 id="texto-pregunta" class="h5 fw-bold mb-3"></h2>
+          <div id="opciones" class="d-grid gap-2"></div>
+        </div>
+
+        <div id="retroalimentacion" class="retro d-none" role="status"></div>
+
+        <button id="btn-siguiente" type="button" class="btn btn-quiz w-100 mt-3 d-none">Siguiente</button>
+      </section>
+
+      <!-- Pantalla 3: resultado final -->
+      <section id="pantalla-final" class="d-none">
+        <h2 class="h4 fw-bold text-center">Resultado final</h2>
+        <div class="resultado-circulo mx-auto my-3">
+          <span id="final-puntaje">0</span>
+          <small>puntos</small>
+        </div>
+        <p id="final-mensaje" class="text-center fw-semibold"></p>
+
+        <div class="row text-center g-2 mb-3">
+          <div class="col-4"><div class="mini-stat"><strong id="final-correctas">0</strong><span>Correctas</span></div></div>
+          <div class="col-4"><div class="mini-stat"><strong id="final-incorrectas">0</strong><span>Incorrectas</span></div></div>
+          <div class="col-4"><div class="mini-stat"><strong id="final-sin-responder">0</strong><span>Sin responder</span></div></div>
+        </div>
+
+        <h3 class="h6 fw-bold">Revisión de tus respuestas</h3>
+        <ol id="lista-resultados" class="lista-resultados"></ol>
+
+        <button id="btn-reiniciar" type="button" class="btn btn-quiz btn-lg w-100 mt-3">Intentar de nuevo</button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Las preguntas en formato JSON. "correcta" es la posición de la opción correcta (empieza en 0) -->
+  <script id="datos-preguntas" type="application/json">
+  [
+    {
+      "pregunta": "¿Qué significa la sigla HTML?",
+      "opciones": ["HyperText Markup Language", "High Tech Modern Language", "Hyperlink and Text Management Language", "Home Tool Markup Language"],
+      "correcta": 0
+    },
+    {
+      "pregunta": "¿Qué etiqueta HTML se usa para enlazar una hoja de estilos CSS?",
+      "opciones": ["<style src>", "<css>", "<link>", "<script>"],
+      "correcta": 2
+    },
+    {
+      "pregunta": "¿Qué propiedad de CSS cambia el color del texto?",
+      "opciones": ["font-color", "color", "text-style", "background-color"],
+      "correcta": 1
+    },
+    {
+      "pregunta": "¿Qué método de JavaScript agrega un elemento al final de un arreglo?",
+      "opciones": ["pop()", "shift()", "unshift()", "push()"],
+      "correcta": 3
+    },
+    {
+      "pregunta": "¿Qué hace el operador === en JavaScript?",
+      "opciones": ["Compara solo el valor", "Compara el valor y el tipo de dato", "Asigna un valor a una variable", "Suma dos valores"],
+      "correcta": 1
+    },
+    {
+      "pregunta": "¿Qué método selecciona un elemento del DOM por su id?",
+      "opciones": ["document.getElementById()", "document.findId()", "document.selectAll()", "document.createElement()"],
+      "correcta": 0
+    },
+    {
+      "pregunta": "¿Qué devuelve typeof null en JavaScript?",
+      "opciones": ["\"null\"", "\"undefined\"", "\"object\"", "\"number\""],
+      "correcta": 2
+    },
+    {
+      "pregunta": "¿Qué comando de Git crea una rama nueva y cambia a ella?",
+      "opciones": ["git branch -d rama", "git checkout -b rama", "git merge rama", "git clone rama"],
+      "correcta": 1
+    },
+    {
+      "pregunta": "¿Qué comando de Git envía tus commits al repositorio remoto?",
+      "opciones": ["git pull", "git add", "git push", "git status"],
+      "correcta": 2
+    },
+    {
+      "pregunta": "¿Qué código de estado HTTP significa \"página no encontrada\"?",
+      "opciones": ["200", "301", "500", "404"],
+      "correcta": 3
+    }
+  ]
+  </script>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

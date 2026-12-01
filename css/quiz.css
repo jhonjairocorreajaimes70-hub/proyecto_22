@@ -1,0 +1,239 @@
+:root {
+    --verde: #001cf3;
+    --verde-oscuro: #fa0505;
+    --verde-suave: #e6f6ef;
+    --rojo: #d6334a;
+    --rojo-suave: #fdebee;
+    --texto: #1f2430;
+    --gris: #6c757d;
+    --borde: #e2e8e5;
+}
+
+body {
+    background-color: #f3f7f5;
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Encabezado verde */
+.encabezado {
+    background: linear-gradient(120deg, var(--verde-oscuro), var(--verde));
+    color: #ffffff;
+    padding: 1.5rem 0;
+}
+
+.encabezado-titulo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 0.25rem;
+}
+
+.encabezado-sub {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+/* Caja principal */
+.caja-quiz {
+    max-width: 640px;
+    background-color: #ffffff;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.texto-suave {
+    color: var(--gris);
+}
+
+.lista-reglas {
+    padding-left: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.lista-reglas li {
+    margin-bottom: 0.4rem;
+}
+
+/* Botones principales */
+.btn-quiz {
+    background-color: var(--verde);
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-quiz:hover,
+.btn-quiz:focus {
+    background-color: var(--verde-oscuro);
+    color: #ffffff;
+}
+
+/* Puntaje y progreso */
+.puntaje-caja {
+    background-color: var(--verde-suave);
+    color: var(--verde-oscuro);
+    padding: 0.2rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+.barra-verde {
+    background-color: var(--verde);
+}
+
+/* Temporizador */
+.barra-tiempo {
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+#barra-tiempo-relleno {
+    height: 100%;
+    width: 100%;
+    background-color: var(--verde);
+    border-radius: 999px;
+    transition: width 1s linear, background-color 0.3s;
+}
+
+/* Cuando quedan 10 segundos o menos, el tiempo se pone rojo */
+#barra-tiempo-relleno.poco-tiempo {
+    background-color: var(--rojo);
+}
+
+.tiempo-texto {
+    min-width: 1.6rem;
+    text-align: right;
+}
+
+/* Tarjeta de la pregunta */
+.tarjeta-pregunta {
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    padding: 1.25rem;
+}
+
+.opcion {
+    text-align: left;
+    background-color: #ffffff;
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    color: var(--texto);
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.opcion:hover:not(:disabled) {
+    border-color: var(--verde);
+    background-color: var(--verde-suave);
+}
+
+/* Colores del resultado: verde si es la correcta, rojo si te equivocaste */
+.opcion.correcta {
+    background-color: var(--verde);
+    border-color: var(--verde);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.opcion.incorrecta {
+    background-color: var(--rojo);
+    border-color: var(--rojo);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.opcion:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+/* Mensaje debajo de la tarjeta */
+.retro {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.retro.ok {
+    background-color: var(--verde-suave);
+    color: var(--verde-oscuro);
+}
+
+.retro.mal {
+    background-color: var(--rojo-suave);
+    color: var(--rojo);
+}
+
+/* Pantalla final */
+.resultado-circulo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 8px solid var(--verde);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.resultado-circulo span {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.mini-stat {
+    background-color: #f8faf9;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 0.6rem 0.25rem;
+}
+
+.mini-stat strong {
+    display: block;
+    font-size: 1.3rem;
+}
+
+.mini-stat span {
+    font-size: 0.75rem;
+    color: var(--gris);
+}
+
+.lista-resultados {
+    padding-left: 1.2rem;
+}
+
+.lista-resultados li {
+    margin-bottom: 0.7rem;
+    font-size: 0.9rem;
+}
+
+.etiqueta-res {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    margin-left: 0.3rem;
+}
+
+.etiqueta-res.ok {
+    background-color: var(--verde-suave);
+    color: var(--verde-oscuro);
+}
+
+.etiqueta-res.mal {
+    background-color: var(--rojo-suave);
+    color: var(--rojo);
+}
+
+.etiqueta-res.vacia {
+    background-color: #fff3cd;
+    color: #8a5a00;
+}
